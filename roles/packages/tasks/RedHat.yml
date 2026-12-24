@@ -38,7 +38,7 @@
     name: github-cli
     description: GitHub CLI
     baseurl: https://cli.github.com/packages/rpm
-    gpgkey: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x23F3D4EA75716059
+    gpgkey: https://cli.github.com/packages/githubcli-archive-keyring.asc
     gpgcheck: true
     enabled: true
   when: packages_install_github_cli and not packages_install_cli_tools
