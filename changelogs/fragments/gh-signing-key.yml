@@ -1,0 +1,6 @@
+---
+bugfixes:
+  - packages - take the GitHub CLI signing keys from ``cli.github.com`` on the
+    RedHat family. The single key fetched from the Ubuntu keyserver expired in
+    September 2026 and GitHub now signs with a new one, so ``gh`` no longer
+    installed on new hosts.
