@@ -4,6 +4,26 @@ david\_igou.devhost Release Notes
 
 .. contents:: Topics
 
+v29.0.1
+=======
+
+Release Summary
+---------------
+
+Fixes the GitHub CLI install on new RedHat-family hosts after GitHub changed
+its package signing key, and keeps the mise version in step with igou-devenv.
+
+Minor Changes
+-------------
+
+- packages role - The mise binary version now defaults to the ``MISE_VERSION`` igou-devenv pins at ``packages_mise_source_ref``, so it always matches the fetched ``mise.lock``; Renovate advances the source ref to igou-devenv main.
+
+Bugfixes
+--------
+
+- packages - take the GitHub CLI signing keys from ``cli.github.com`` on the RedHat family. The single key fetched from the Ubuntu keyserver expired in September 2026 and GitHub now signs with a new one, so ``gh`` no longer installed on new hosts.
+- packages role - Retry the igou-devenv Dockerfile fetch that resolves the mise version, so a transient GitHub 5xx does not fail the run.
+
 v29.0.0
 =======
 
